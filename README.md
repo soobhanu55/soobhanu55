@@ -15,16 +15,18 @@ Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](http
 
 ## More to look at
 
-| Project | What it does | Result |
-|---|---|---|
-| [InspectAI](https://github.com/soobhanu55/InspectAI) | Camera inspection for steel, run on Azure Kubernetes Service | 0 of 600 frames lost in restart tests |
-| [QueryMind](https://github.com/soobhanu55/QueryMind) | Ask an SQL database in plain language ([demo](https://querymind-sql.streamlit.app/)) | 48 of 48 attack prompts blocked |
-| [EvalTrack](https://github.com/soobhanu55/EvalTrack) | Stops the build when an AI model gets worse | False alarms from 24% to 1% in simulation |
-| [LexPilot](https://github.com/soobhanu55/LexPilot) | AI agents that answer questions about the EU AI Act | Hard cost cap on every request |
+<p>
+<a href="https://github.com/soobhanu55/InspectAI"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/inspectai.svg" width="49%" alt="InspectAI: camera inspection for steel, 0 of 600 frames lost in restart tests"></a>
+<a href="https://github.com/soobhanu55/QueryMind"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/querymind.svg" width="49%" alt="QueryMind: ask an SQL database in plain language, 48 of 48 attack prompts blocked"></a>
+<a href="https://github.com/soobhanu55/EvalTrack"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/evaltrack.svg" width="49%" alt="EvalTrack: stops the build when an AI model gets worse, false alarms from 24% to 1% in simulation"></a>
+<a href="https://github.com/soobhanu55/LexPilot"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/lexpilot.svg" width="49%" alt="LexPilot: AI agents for questions about the EU AI Act, with a cost cap of $0.01 per request"></a>
+</p>
+
+Click a card for the code, or try the [QueryMind demo](https://querymind-sql.streamlit.app/).
 
 ## Tools I work with
 
-<img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/stack.svg" alt="Python, TypeScript, Go, C++, FastAPI, React, PyTorch, TensorFlow, scikit-learn, Azure, AWS, Kubernetes, Terraform, Docker, PostgreSQL, Redis, GitHub Actions, Linux">
+<img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, Go, C++, Bash, FastAPI, Flask, React, Next.js, Vite, Git, PyTorch, TensorFlow, scikit-learn, Keras, Hugging Face, LangChain, MLflow, pandas, Spark, dbt, DuckDB, Power BI, Azure, AWS, Kubernetes, Docker, Terraform, Helm, GitHub Actions, Prometheus, PostgreSQL, Redis, n8n, Linux">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/snake-dark.svg">
