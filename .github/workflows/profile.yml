@@ -1,0 +1,25 @@
+name: Profile pictures
+on:
+  schedule:
+    - cron: "40 11 * * *"   # after GridArb has settled the day
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python build.py assets
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg?color_snake=#ff6242&color_dots=#e3f1f6,#bfe3ef,#8fd3ea,#3f9fc0,#12647f
+            assets/snake-dark.svg?color_snake=#ff6242&color_dots=#123a4a,#1d5a70,#2f86a3,#5bb8d6,#8fd3ea
+      # The pictures live on their own branch, so main keeps a clean history.
+      - run: |
+          cd assets && git init -q -b output && git add . 
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" output

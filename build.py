@@ -1,0 +1,80 @@
+"""Draws the pictures on my GitHub profile. The arena card uses the newest settled day of GridArb.
+
+    python build.py assets
+"""
+import json, sys, urllib.request
+from datetime import date
+from html import escape
+from pathlib import Path
+
+DATA = "https://gridarb.z1.web.core.windows.net/data"
+INK, PANEL, HOT, SKY, SOFT = "#06222e", "#123a4a", "#ff6242", "#8fd3ea", "#cfe3eb"
+FONT = "font-family=\"'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif\""
+
+
+def get(path):
+    with urllib.request.urlopen(f"{DATA}/{path}", timeout=30) as r:
+        return json.load(r)
+
+
+def text(x, y, s, size, color="#fff", weight=400, extra=""):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" {extra}>{escape(s)}</text>'
+
+
+def svg(w, h, body, title, style=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" {FONT} role="img"><title>{escape(title)}</title>'
+            f'<style>{style}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
+            f'<clipPath id="c"><rect width="{w}" height="{h}" rx="16"/></clipPath><g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="{INK}"/>{body}</g></svg>\n')
+
+
+def chart(prices, trades, w, top, bottom):
+    lo, hi, n = min(0, *prices), max(prices), len(prices)
+    y = lambda v: bottom - (v - lo) / (hi - lo) * (bottom - top)
+    bars = "".join(f'<rect x="{i*w/n:.2f}" y="{y(p):.1f}" width="{w/n+.3:.2f}" height="{bottom-y(p):.1f}" '
+                   f'fill="{HOT if t < -.01 else SKY if t > .01 else PANEL}"/>' for i, (p, t) in enumerate(zip(prices, trades)))
+    pts = " ".join([f"0,{y(prices[0]):.1f}"] + [f"{(i+.5)*w/n:.1f},{y(p):.1f}" for i, p in enumerate(prices)] + [f"{w},{y(prices[-1]):.1f}"])
+    return f'<g shape-rendering="crispEdges">{bars}</g><polyline class="line" pathLength="1" points="{pts}" fill="none" stroke="#fff" stroke-width="2.5"/>'
+
+
+DRAW = ".line{stroke-dasharray:1;animation:d 2.4s ease-out}@keyframes d{from{stroke-dashoffset:1}}"
+
+
+def main(out):
+    out.mkdir(exist_ok=True)
+    s = get("summary.json")
+    last = s["days"][-1]["day"]
+    d = get(f"days/{last}.json")
+    ai, day = d["entries"]["chronos2"], date.fromisoformat(last)
+    when = f"{day.day} {day:%B %Y}"
+
+    head = (text(48, 78, "Bhanu Prakash", 46, weight=700)
+            + text(48, 118, "I build AI systems and check that they really work.", 22, SOFT)
+            + text(48, 152, "M.Sc. Artificial Intelligence, BTU Cottbus-Senftenberg. Open to working student and internship roles in Germany.", 15.5, SKY)
+            + chart(d["actual"], ai["trades"], 1000, 190, 300))
+    (out / "header.svg").write_text(svg(1000, 300, head, "Bhanu Prakash. I build AI systems and check that they really work.", DRAW), encoding="utf-8")
+
+    plain = {"yesterday": "Copy of yesterday", "last_week": "Copy of last week"}
+    rows = sorted(((plain.get(k, s["models"][k]["name"]), v["profit"]) for k, v in d["entries"].items() if k in s["models"]), key=lambda r: -r[1])
+    top, body = max(d["perfect"]["profit"], 1), ""
+    for i, (name, profit) in enumerate(rows):
+        y = 112 + i * 34
+        body += text(48, y + 16, name, 16) + f'<rect class="bar" x="210" y="{y}" width="{max(profit, 0)/top*600:.1f}" height="22" rx="4" fill="{HOT if i == 0 else SKY}"/>'
+        body += text(218 + max(profit, 0) / top * 600, y + 17, f"EUR {profit:,.0f}", 15, SOFT)
+    kind = "live forecast" if d["mode"] == "live" else "replayed day"
+    h = 112 + len(rows) * 34 + 38
+    body = (text(48, 52, f"Who ran the battery best on {when}?", 26, weight=700)
+            + text(48, 80, f"Profit on real German power prices, {kind}. Perfect hindsight would have made EUR {d['perfect']['profit']:,.0f}.", 15.5, SOFT)
+            + body + text(48, h - 16, "Updated every day by GridArb", 13.5, SKY))
+    (out / "arena.svg").write_text(svg(1000, h, body, f"GridArb results for {when}: " + ", ".join(f"{n} EUR {p:.0f}" for n, p in rows),
+                                       ".bar{animation:g 1.2s ease-out;transform-origin:210px 0}@keyframes g{from{transform:scaleX(0)}}"), encoding="utf-8")
+
+    for f, name, a, b, big, cap in (
+        ("invoiceflow", "InvoiceFlow", "An AI agent checks invoices against", "their orders and asks a person if unsure.", "21 of 21", "test cases correct with a real model"),
+        ("gridarb", "GridArb Arena", "Can you out-trade the AI? Run a battery", "on real German power prices.", "92.5%", "of perfect profit, 180 replayed days")):
+        card = (text(32, 52, name, 28, weight=700) + f'<circle class="dot" cx="392" cy="43" r="6" fill="{HOT}"/>' + text(406, 49, "Live", 17, weight=600)
+                + text(32, 86, a, 17.5, SOFT) + text(32, 111, b, 17.5, SOFT) + text(32, 170, big, 38, HOT, 700) + text(32, 198, cap, 16, SOFT))
+        (out / f"{f}.svg").write_text(svg(480, 224, card, f"{name}: {a} {b} {big} {cap}.", ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}"), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

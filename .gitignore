@@ -1,0 +1,4 @@
+preview.html
+__pycache__/
+assets/*
+!assets/stack.svg
