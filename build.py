@@ -75,6 +75,26 @@ def main(out):
                 + text(32, 86, a, 17.5, SOFT) + text(32, 111, b, 17.5, SOFT) + text(32, 170, big, 38, HOT, 700) + text(32, 198, cap, 16, SOFT))
         (out / f"{f}.svg").write_text(svg(480, 224, card, f"{name}: {a} {b} {big} {cap}.", ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}"), encoding="utf-8")
 
+    # four more projects, each with a small picture of its result
+    frames = "".join(f'<rect x="{300+i*44}" y="118" width="32" height="32" rx="6" fill="{SKY}"/><path d="M{308+i*44} 134l6 6 11-12" fill="none" stroke="{INK}" stroke-width="3.5"/>' for i in range(6))
+    blocked = "".join(f'<rect class="q" style="animation-delay:{i*.04:.2f}s" x="{314+i%8*17}" y="{92+i//8*17}" width="13" height="13" rx="3" fill="{HOT}"/>' for i in range(48))
+    mid = 'text-anchor="middle"'
+    alarms = (f'<rect x="330" y="86" width="40" height="96" rx="5" fill="{SKY}"/><rect x="396" y="178" width="40" height="4" rx="2" fill="{HOT}"/>'
+              + text(350, 78, "24%", 16, extra=mid) + text(416, 170, "1%", 16, extra=mid))
+    cap = (f'<rect x="314" y="126" width="132" height="20" rx="10" fill="{PANEL}"/><rect class="b" x="314" y="126" width="112" height="20" rx="10" fill="{SKY}"/>'
+           f'<path d="M430 108v56" stroke="{HOT}" stroke-width="5" stroke-linecap="round"/>' + text(406, 98, "Stop", 16, HOT, 700))
+    for f, name, a, b, big, note, art, style in (
+        ("inspectai", "InspectAI", "Camera inspection for steel,", "run on Azure Kubernetes Service.", "0 of 600", "frames lost in restart tests",
+         f'<g class="m">{frames}</g><path d="M300 164h180" stroke="{PANEL}" stroke-width="8"/>', ".m{animation:m 2.5s linear infinite}@keyframes m{to{transform:translateX(-44px)}}"),
+        ("querymind", "QueryMind", "Ask an SQL database questions", "in plain language.", "48 of 48", "attack prompts blocked",
+         blocked, ".q{animation:q .5s ease-out backwards}@keyframes q{from{opacity:0}}"),
+        ("evaltrack", "EvalTrack", "Stops the build when an", "AI model gets worse.", "24% to 1%", "false alarms, in simulation", alarms, ""),
+        ("lexpilot", "LexPilot", "AI agents that answer questions", "about the EU AI Act.", "$0.01", "cost cap on every request",
+         cap, ".b{animation:b 2s ease-out;transform-origin:314px 0}@keyframes b{from{transform:scaleX(0)}}")):
+        card = (f'<g clip-path="url(#r)">{art}</g><clipPath id="r"><path d="M300 0h180v224H300z"/></clipPath>' + text(32, 52, name, 28, weight=700)
+                + text(32, 86, a, 17, SOFT) + text(32, 110, b, 17, SOFT) + text(32, 168, big, 36, HOT, 700) + text(32, 196, note, 16, SOFT))
+        (out / f"{f}.svg").write_text(svg(480, 224, card, f"{name}: {a} {b} {big} {note}.", style), encoding="utf-8")
+
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
