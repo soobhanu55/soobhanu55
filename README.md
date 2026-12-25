@@ -1,13 +1,32 @@
-### Hi, I'm Bhanu 👋
+<a href="https://bhanu-prakash-portfolio-one.vercel.app"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/header.svg" width="100%" alt="Bhanu Prakash. I build AI systems and check that they really work. M.Sc. Artificial Intelligence student at BTU Cottbus-Senftenberg, open to working student and internship roles in Germany."></a>
 
-I'm Artificial Intelligence Master's student at BTU Cottbus-Senftenberg. I work on AI systems and, its working: evaluation harnesses, honest benchmarks, and guardrails.
+**[Portfolio](https://bhanu-prakash-portfolio-one.vercel.app)** · **[LinkedIn](https://www.linkedin.com/in/soobhanu55/)** · **[Email](mailto:prakashbhanu0808@gmail.com)**
 
-**Start here:**
-- [EvalTrack](https://github.com/soobhanu55/EvalTrack): regression tests for AI models that fail CI when a model gets worse
-- [LexPilot](https://github.com/soobhanu55/LexPilot): multi-agent GraphRAG assistant with a QLoRA fine-tune and a cost cap
-- [QueryMind](https://github.com/soobhanu55/QueryMind): text-to-SQL agent with a rule-based guardrail ([live demo](https://enterprise-text-to-sql-analytics-agent.streamlit.app/))
-- [InspectAI](https://github.com/soobhanu55/InspectAI): YOLOv8 fine-tuned for steel defect detection
-- [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow): LangGraph agent with an MCP server you can plug into Claude
-- [JobPulse](https://github.com/soobhanu55/JobPulse): what German AI student jobs really ask for, from 519 scraped postings
+## Live right now
 
-📫 [LinkedIn](https://www.linkedin.com/in/soobhanu55/) · [Portfolio](https://bhanu-prakash-portfolio-one.vercel.app)
+<p>
+<a href="https://invoiceflowlive.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/invoiceflow.svg" width="49%" alt="InvoiceFlow, live: an AI agent that checks invoices against their orders"></a>
+<a href="https://gridarb.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/gridarb.svg" width="49%" alt="GridArb Arena, live: trade a battery against forecasting models"></a>
+</p>
+
+Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](https://github.com/soobhanu55/GridArb)
+
+<a href="https://gridarb.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/arena.svg" width="100%" alt="Profit of each forecasting model on the newest settled day, updated daily"></a>
+
+## More to look at
+
+| Project | What it does | Result |
+|---|---|---|
+| [InspectAI](https://github.com/soobhanu55/InspectAI) | Camera inspection for steel, run on Azure Kubernetes Service | 0 of 600 frames lost in restart tests |
+| [QueryMind](https://github.com/soobhanu55/QueryMind) | Ask an SQL database in plain language ([demo](https://querymind-sql.streamlit.app/)) | 48 of 48 attack prompts blocked |
+| [EvalTrack](https://github.com/soobhanu55/EvalTrack) | Stops the build when an AI model gets worse | False alarms from 24% to 1% in simulation |
+| [LexPilot](https://github.com/soobhanu55/LexPilot) | AI agents that answer questions about the EU AI Act | Hard cost cap on every request |
+
+## Tools I work with
+
+<img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/stack.svg" alt="Python, TypeScript, Go, C++, FastAPI, React, PyTorch, TensorFlow, scikit-learn, Azure, AWS, Kubernetes, Terraform, Docker, PostgreSQL, Redis, GitHub Actions, Linux">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/snake.svg" width="100%" alt="A snake eating my GitHub contributions of the last year">
+</picture>
