@@ -7,9 +7,10 @@
 <p>
 <a href="https://invoiceflowlive.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/invoiceflow.svg" width="49%" alt="InvoiceFlow, live: an AI agent that checks invoices against their orders"></a>
 <a href="https://gridarb.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/gridarb.svg" width="49%" alt="GridArb Arena, live: trade a battery against forecasting models"></a>
+<a href="https://jobpulse-students.vercel.app"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/jobpulse.svg" width="99%" alt="JobPulse, live: upload a CV and see which of this week's student jobs in Germany fit you"></a>
 </p>
 
-Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](https://github.com/soobhanu55/GridArb)
+Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](https://github.com/soobhanu55/GridArb) · [JobPulse](https://github.com/soobhanu55/JobPulse)
 
 <a href="https://gridarb.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/arena.svg" width="100%" alt="Profit of each forecasting model on the newest settled day, updated daily"></a>
 
@@ -24,9 +25,11 @@ Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](http
 
 Click a card for the code, or try the [QueryMind demo](https://querymind-sql.streamlit.app/).
 
+Also here: [PrivacyPilot](https://github.com/soobhanu55/PrivacyPilot) · [LOBster](https://github.com/soobhanu55/LOBster) · [SpecSync](https://github.com/soobhanu55/SpecSync) · [Substance-Guard](https://github.com/soobhanu55/Substance-Guard) · [DemandLens](https://github.com/soobhanu55/DemandLens) · [DocSage](https://github.com/soobhanu55/DocSage) · [WealthPulse](https://github.com/soobhanu55/WealthPulse)
+
 ## Tools I work with
 
-<img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, Go, C++, Bash, FastAPI, Flask, React, Next.js, Vite, Git, PyTorch, TensorFlow, scikit-learn, Keras, Hugging Face, LangChain, MLflow, pandas, Spark, dbt, DuckDB, Power BI, Azure, AWS, Kubernetes, Docker, Terraform, Helm, GitHub Actions, Prometheus, PostgreSQL, Redis, n8n, Linux">
+<img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, Go, C++, Bash, FastAPI, React, Next.js, Vite, Git, PyTorch, TensorFlow, scikit-learn, Keras, Hugging Face, LangChain, MLflow, pandas, Spark, dbt, DuckDB, Power BI, Azure, AWS, Kubernetes, Docker, Terraform, Helm, GitHub Actions, Prometheus, PostgreSQL, Redis, n8n, Linux">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/snake-dark.svg">

@@ -3,7 +3,7 @@
     python build.py assets
 """
 import json, sys, urllib.request
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
@@ -75,10 +75,26 @@ def main(out):
                 + text(32, 86, a, 17.5, SOFT) + text(32, 111, b, 17.5, SOFT) + text(32, 170, big, 38, HOT, 700) + text(32, 198, cap, 16, SOFT))
         (out / f"{f}.svg").write_text(svg(480, 224, card, f"{name}: {a} {b} {big} {cap}.", ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}"), encoding="utf-8")
 
+    # JobPulse, across the full width: the real job ads of the last seven days
+    with urllib.request.urlopen("https://jobpulse-students.vercel.app/jobs.json", timeout=30) as r:
+        feed = json.load(r)
+    end = date.fromisoformat(feed["updated"][:10])
+    days = [end - timedelta(6 - i) for i in range(7)]
+    counts = [sum(j["d"] == str(x) for j in feed["jobs"]) for x in days]
+    mid, week = 'text-anchor="middle"', ""
+    for i, (x, n) in enumerate(zip(days, counts)):
+        h = 3 + 100 * n / max(1, *counts)
+        week += (f'<rect class="d" style="animation-delay:{i*.08:.2f}s" x="{640+i*46}" y="{168-h:.1f}" width="34" height="{h:.1f}" rx="4" fill="{SKY}"/>'
+                 + text(657 + i * 46, 160 - h, str(n), 14, extra=mid) + text(657 + i * 46, 192, f"{x:%a}", 14, SOFT, extra=mid))
+    card = (text(32, 52, "JobPulse", 28, weight=700) + f'<circle class="dot" cx="172" cy="43" r="6" fill="{HOT}"/>' + text(186, 49, "Live", 17, weight=600)
+            + text(32, 88, "Upload a CV and see which of this week's student jobs in Germany", 17.5, SOFT) + text(32, 113, "fit you, what is missing and what to learn next.", 17.5, SOFT)
+            + text(32, 170, f"{sum(counts)} jobs", 38, HOT, 700) + text(32, 198, "from the last 7 days. The CV never leaves your device.", 16, SOFT) + week)
+    (out / "jobpulse.svg").write_text(svg(1000, 224, card, f"JobPulse: {sum(counts)} student jobs in Germany from the last 7 days, matched to your CV on your own device.",
+                                         ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}.d{animation:u .7s ease-out backwards;transform-origin:0 168px}@keyframes u{from{transform:scaleY(0)}}"), encoding="utf-8")
+
     # four more projects, each with a small picture of its result
     frames = "".join(f'<rect x="{300+i*44}" y="118" width="32" height="32" rx="6" fill="{SKY}"/><path d="M{308+i*44} 134l6 6 11-12" fill="none" stroke="{INK}" stroke-width="3.5"/>' for i in range(6))
     blocked = "".join(f'<rect class="q" style="animation-delay:{i*.04:.2f}s" x="{314+i%8*17}" y="{92+i//8*17}" width="13" height="13" rx="3" fill="{HOT}"/>' for i in range(48))
-    mid = 'text-anchor="middle"'
     alarms = (f'<rect x="330" y="86" width="40" height="96" rx="5" fill="{SKY}"/><rect x="396" y="178" width="40" height="4" rx="2" fill="{HOT}"/>'
               + text(350, 78, "24%", 16, extra=mid) + text(416, 170, "1%", 16, extra=mid))
     cap = (f'<rect x="314" y="126" width="132" height="20" rx="10" fill="{PANEL}"/><rect class="b" x="314" y="126" width="112" height="20" rx="10" fill="{SKY}"/>'
