@@ -7,7 +7,7 @@
 <p>
 <a href="https://invoiceflowlive.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/invoiceflow.svg" width="49%" alt="InvoiceFlow, live: an AI agent that checks invoices against their orders"></a>
 <a href="https://gridarb.z1.web.core.windows.net"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/gridarb.svg" width="49%" alt="GridArb Arena, live: trade a battery against forecasting models"></a>
-<a href="https://jobpulse-students.vercel.app"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/jobpulse.svg" width="99%" alt="JobPulse, live: upload a CV and see which of this week's student jobs in Germany fit you"></a>
+<a href="https://jobpulse-students.vercel.app"><img src="https://raw.githubusercontent.com/soobhanu55/soobhanu55/output/jobpulse.svg" width="99%" alt="JobPulse, live: upload a CV and see which new student jobs in Germany fit you"></a>
 </p>
 
 Code: [InvoiceFlow](https://github.com/soobhanu55/InvoiceFlow) · [GridArb](https://github.com/soobhanu55/GridArb) · [JobPulse](https://github.com/soobhanu55/JobPulse)

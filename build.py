@@ -87,9 +87,9 @@ def main(out):
         week += (f'<rect class="d" style="animation-delay:{i*.08:.2f}s" x="{640+i*46}" y="{168-h:.1f}" width="34" height="{h:.1f}" rx="4" fill="{SKY}"/>'
                  + text(657 + i * 46, 160 - h, str(n), 14, extra=mid) + text(657 + i * 46, 192, f"{x:%a}", 14, SOFT, extra=mid))
     card = (text(32, 52, "JobPulse", 28, weight=700) + f'<circle class="dot" cx="172" cy="43" r="6" fill="{HOT}"/>' + text(186, 49, "Live", 17, weight=600)
-            + text(32, 88, "Upload a CV and see which of this week's student jobs in Germany", 17.5, SOFT) + text(32, 113, "fit you, what is missing and what to learn next.", 17.5, SOFT)
-            + text(32, 170, f"{sum(counts)} jobs", 38, HOT, 700) + text(32, 198, "from the last 7 days. The CV never leaves your device.", 16, SOFT) + week)
-    (out / "jobpulse.svg").write_text(svg(1000, 224, card, f"JobPulse: {sum(counts)} student jobs in Germany from the last 7 days, matched to your CV on your own device.",
+            + text(32, 88, "Upload a CV and see which new student jobs in Germany", 17.5, SOFT) + text(32, 113, "fit you, what is missing and what to learn next.", 17.5, SOFT)
+            + text(32, 170, f"{sum(counts)} jobs", 38, HOT, 700) + text(32, 198, "new in the last 7 days. The CV never leaves your device.", 16, SOFT) + week)
+    (out / "jobpulse.svg").write_text(svg(1000, 224, card, f"JobPulse: {sum(counts)} new student jobs in Germany in the last 7 days, matched to your CV on your own device.",
                                          ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}.d{animation:u .7s ease-out backwards;transform-origin:0 168px}@keyframes u{from{transform:scaleY(0)}}"), encoding="utf-8")
 
     # four more projects, each with a small picture of its result
