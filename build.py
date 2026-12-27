@@ -75,13 +75,25 @@ def main(out):
                 + text(32, 86, a, 17.5, SOFT) + text(32, 111, b, 17.5, SOFT) + text(32, 170, big, 38, HOT, 700) + text(32, 198, cap, 16, SOFT))
         (out / f"{f}.svg").write_text(svg(480, 224, card, f"{name}: {a} {b} {big} {cap}.", ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}"), encoding="utf-8")
 
+    mid = 'text-anchor="middle"'
+    # AeroGate, across the full width: a cut through one real test plate, small dent on top, large damage below (not to scale)
+    cracks = "".join(f'<path class="k" style="animation-delay:{i*.12:.2f}s" d="M{800-w} {116+i*13}h{2*w}" stroke="{HOT}" stroke-width="4" stroke-linecap="round"/>' for i, w in enumerate((26, 48, 66, 78, 62)))
+    layers = "".join(f'<path d="M620 {116+i*13}h360" stroke="{INK}" stroke-width="1.5"/>' for i in range(6))
+    card = (text(32, 52, "AeroGate", 28, weight=700) + f'<circle class="dot" cx="186" cy="43" r="6" fill="{HOT}"/>' + text(200, 49, "Live", 17, weight=600)
+            + text(32, 88, "Finds hidden damage in carbon fibre from a surface scan.", 17.5, SOFT) + text(32, 113, "When it is not sure, the part goes to ultrasound.", 17.5, SOFT)
+            + text(32, 170, "0 of 76", 38, HOT, 700) + text(32, 198, "too-damaged lab plates released, at a 300 mm² test limit", 16, SOFT)
+            + f'<path d="M620 96h166q14 14 28 0h166v88h-360z" fill="{PANEL}" stroke="{SKY}" stroke-width="2"/>{layers}{cracks}'
+            + text(800, 66, "Dent: 0.17 mm deep", 16, extra=mid) + f'<path d="M800 74v20" stroke="#fff" stroke-width="1.5"/>' + text(800, 208, "Damage inside: 335 mm²", 16, HOT, 700, mid))
+    (out / "aerogate.svg").write_text(svg(1000, 224, card, "AeroGate finds hidden damage in carbon fibre from a surface scan. 0 of 76 too-damaged lab plates released at a 300 mm² test limit. Example: a dent 0.17 mm deep with 335 mm² of damage inside.",
+                                         ".dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}.k{animation:k .8s ease-out backwards;transform-origin:800px 0}@keyframes k{from{transform:scaleX(0)}}"), encoding="utf-8")
+
     # JobPulse, across the full width: the real job ads of the last seven days
     with urllib.request.urlopen("https://jobpulse-students.vercel.app/jobs.json", timeout=30) as r:
         feed = json.load(r)
     end = date.fromisoformat(feed["updated"][:10])
     days = [end - timedelta(6 - i) for i in range(7)]
     counts = [sum(j["d"] == str(x) for j in feed["jobs"]) for x in days]
-    mid, week = 'text-anchor="middle"', ""
+    week = ""
     for i, (x, n) in enumerate(zip(days, counts)):
         h = 3 + 100 * n / max(1, *counts)
         week += (f'<rect class="d" style="animation-delay:{i*.08:.2f}s" x="{640+i*46}" y="{168-h:.1f}" width="34" height="{h:.1f}" rx="4" fill="{SKY}"/>'
